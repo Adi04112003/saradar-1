@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>SPSCP — College of Pharmacy | Larpur, Ambedkar Nagar</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --blue: #1a4fd6;
+      --blue2: #2563eb;
+      --blue3: #1e40af;
+      --sky: #eff6ff;
+      --sky2: #dbeafe;
+      --ink: #0f172a;
+      --body: #475569;
+      --muted: #94a3b8;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --green: #16a34a;
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--blue);
+      color: rgba(255, 255, 255, .85);
+      font-size: .78rem;
+      padding: .6rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap
+    }
+
+    .topbar span {
+      display: flex;
+      align-items: center;
+      gap: .4rem
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 20px rgba(0, 0, 0, .06)
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--blue);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: white;
+      font-weight: 700
+    }
+
+    .logo-text .t1 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2
+    }
+
+    .logo-text .t2 {
+      font-size: .7rem;
+      color: var(--muted);
+      font-weight: 500
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem
+    }
+
+    .nav-link {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--body);
+      text-decoration: none;
+      transition: .2s
+    }
+
+    .nav-link:hover {
+      color: var(--blue)
+    }
+
+    .nav-apply {
+      background: var(--blue);
+      color: white;
+      font-size: .85rem;
+      font-weight: 700;
+      padding: 9px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: .25s
+    }
+
+    .nav-apply:hover {
+      background: var(--blue3);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(26, 79, 214, .3)
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--sky) 0%, var(--white) 60%);
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -200px;
+      top: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(219, 234, 254, .6), transparent 70%);
+      pointer-events: none
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+      align-items: center
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: 1.8rem
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--body);
+      font-size: .74rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 50px;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .06)
+    }
+
+    .badge.green {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: var(--green)
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 1.2rem
+    }
+
+    h1 span {
+      color: var(--blue)
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--body);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      max-width: 480px
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: .8rem;
+      flex-wrap: wrap
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      font-size: .92rem;
+      padding: 13px 30px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: .25s;
+      display: inline-block
+    }
+
+    .btn-blue:hover {
+      background: var(--blue3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26, 79, 214, .3)
+    }
+
+    .btn-border {
+      border: 2px solid var(--border);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: .92rem;
+      padding: 12px 30px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: .25s;
+      display: inline-block
+    }
+
+    .btn-border:hover {
+      border-color: var(--blue);
+      color: var(--blue)
+    }
+
+    .hero-right-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, .08)
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--blue), var(--blue2));
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: white
+    }
+
+    .card-header .ch-icon {
+      font-size: 2.5rem;
+      margin-bottom: .4rem
+    }
+
+    .card-header h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: .2rem
+    }
+
+    .card-header p {
+      font-size: .82rem;
+      opacity: .85
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: .9rem
+    }
+
+    .il-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .7rem 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .il-item:last-child {
+      border: none
+    }
+
+    .il-label {
+      font-size: .8rem;
+      color: var(--muted);
+      font-weight: 500
+    }
+
+    .il-val {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    /* ── STATS ── */
+    .stats-row {
+      background: var(--blue);
+      padding: 2.5rem 2rem
+    }
+
+    .stats-inner {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      text-align: center
+    }
+
+    .s-item {}
+
+    .s-num {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: white;
+      line-height: 1
+    }
+
+    .s-label {
+      font-size: .72rem;
+      color: rgba(255, 255, 255, .7);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: .4rem
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 5rem 2rem
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto
+    }
+
+    .sec-badge {
+      display: inline-block;
+      background: var(--sky2);
+      color: var(--blue3);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: .8rem
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: .8rem;
+      line-height: 1.2
+    }
+
+    h2 em {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      color: var(--blue)
+    }
+
+    .sec-sub {
+      color: var(--body);
+      max-width: 550px;
+      line-height: 1.8;
+      font-size: .96rem
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem
+    }
+
+    .about-text p {
+      color: var(--body);
+      line-height: 1.85;
+      font-size: .95rem;
+      margin-bottom: 1rem
+    }
+
+    .afeat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem
+    }
+
+    .afeat {
+      background: var(--sky);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: .25s
+    }
+
+    .afeat:hover {
+      background: var(--sky2);
+      transform: translateY(-3px)
+    }
+
+    .afeat-icon {
+      font-size: 1.6rem;
+      margin-bottom: .6rem
+    }
+
+    .afeat h4 {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: .3rem
+    }
+
+    .afeat p {
+      font-size: .8rem;
+      color: var(--body)
+    }
+
+    /* ── COURSE ── */
+    .course-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, .07);
+      margin-top: 3rem
+    }
+
+    .cc-header {
+      background: linear-gradient(135deg, var(--blue), #3b82f6);
+      padding: 2.5rem 3rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem
+    }
+
+    .cc-header h3 {
+      font-size: 1.8rem;
+      font-weight: 800
+    }
+
+    .cc-header p {
+      opacity: .85;
+      font-size: .9rem;
+      max-width: 380px;
+      line-height: 1.7
+    }
+
+    .cc-duration {
+      background: rgba(255, 255, 255, .15);
+      border: 1px solid rgba(255, 255, 255, .3);
+      padding: .8rem 1.5rem;
+      border-radius: 8px;
+      text-align: center
+    }
+
+    .cc-duration span {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800
+    }
+
+    .cc-duration small {
+      font-size: .75rem;
+      opacity: .8
+    }
+
+    .cc-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0
+    }
+
+    .cc-left {
+      padding: 2.5rem 3rem;
+      border-right: 1px solid var(--border)
+    }
+
+    .cc-right {
+      padding: 2.5rem 3rem
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: .85rem 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .info-row:last-child {
+      border: none
+    }
+
+    .ir-label {
+      font-size: .8rem;
+      color: var(--muted);
+      font-weight: 500
+    }
+
+    .ir-val {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.5rem
+    }
+
+    .tag-pill {
+      background: var(--sky);
+      border: 1px solid var(--sky2);
+      color: var(--blue3);
+      font-size: .75rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 50px
+    }
+
+    /* ── FACULTY ── */
+    .fac-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem
+    }
+
+    .fc-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      transition: .25s;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .04)
+    }
+
+    .fc-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .1);
+      border-color: var(--sky2)
+    }
+
+    .fc-card.lead {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: left;
+      background: linear-gradient(135deg, var(--sky), white)
+    }
+
+    .fc-av {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--blue2));
+      color: white;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto .8rem;
+      flex-shrink: 0
+    }
+
+    .fc-card.lead .fc-av {
+      margin: 0;
+      width: 64px;
+      height: 64px;
+      font-size: 1.2rem
+    }
+
+    .fc-card h4 {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: .3rem
+    }
+
+    .fc-role {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      color: var(--blue)
+    }
+
+    .fc-note {
+      font-size: .78rem;
+      color: var(--body);
+      margin-top: .4rem;
+      line-height: 1.6
+    }
+
+    /* ── WHY ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem
+    }
+
+    .wc {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: .25s;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .04)
+    }
+
+    .wc:hover {
+      transform: translateY(-4px);
+      border-color: var(--sky2);
+      box-shadow: 0 8px 28px rgba(26, 79, 214, .08)
+    }
+
+    .w-num {
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--blue);
+      background: var(--sky);
+      padding: 3px 10px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-bottom: .8rem
+    }
+
+    .wc h4 {
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: .5rem
+    }
+
+    .wc p {
+      font-size: .83rem;
+      color: var(--body);
+      line-height: 1.75
+    }
+
+    /* ── AFFILIATIONS ── */
+    .affil-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem
+    }
+
+    .aff-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      text-align: center;
+      transition: .25s;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .04)
+    }
+
+    .aff-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: 0 8px 24px rgba(26, 79, 214, .1)
+    }
+
+    .aff-icon {
+      font-size: 2rem;
+      margin-bottom: .7rem
+    }
+
+    .aff-card strong {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: .3rem
+    }
+
+    .aff-card span {
+      font-size: .78rem;
+      color: var(--body)
+    }
+
+    /* ── CTA ── */
+    .cta-band {
+      background: linear-gradient(135deg, var(--blue), var(--blue3));
+      padding: 5rem 2rem;
+      text-align: center
+    }
+
+    .cta-band h2 {
+      color: white;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      margin-bottom: 1rem
+    }
+
+    .cta-band p {
+      color: rgba(255, 255, 255, .8);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8
+    }
+
+    .cta-btns {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--blue);
+      font-weight: 800;
+      padding: 14px 36px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: .25s;
+      font-size: .95rem
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .2)
+    }
+
+    .btn-outline-white {
+      border: 2px solid rgba(255, 255, 255, .4);
+      color: white;
+      font-weight: 700;
+      padding: 13px 36px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: .25s;
+      font-size: .95rem
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, .1)
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem
+    }
+
+    .ccard {
+      background: var(--sky);
+      border-radius: 14px;
+      padding: 2rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: .25s
+    }
+
+    .ccard:hover {
+      background: var(--sky2);
+      transform: translateY(-3px)
+    }
+
+    .cc-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      margin-top: .2rem
+    }
+
+    .cc-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: .3rem
+    }
+
+    .cc-val {
+      font-size: .9rem;
+      color: var(--ink);
+      font-weight: 600;
+      line-height: 1.7
+    }
+
+    footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, .5);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .8rem
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease
+    }
+
+    .reveal.on {
+      opacity: 1;
+      transform: none
+    }
+
+    @media(max-width:900px) {
+
+      .hero-inner,
+      .about-grid {
+        grid-template-columns: 1fr
+      }
+
+      .hero-right-card {
+        display: none
+      }
+
+      .stats-inner {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .fac-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .fc-card.lead {
+        grid-column: span 2
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .affil-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr
+      }
+
+      .cc-body,
+      .cc-header {
+        grid-template-columns: 1fr
+      }
+
+      .cc-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border)
+      }
+
+      .nav-right .nav-link {
+        display: none
+      }
+    }
+
+    @media(max-width:600px) {
+      .topbar {
+        gap: 1rem;
+        justify-content: flex-start
+      }
+
+      .fac-grid {
+        grid-template-columns: 1fr
+      }
+
+      .fc-card.lead {
+        grid-column: span 1;
+        flex-direction: column;
+        text-align: center
+      }
+
+      .why-grid,
+      .affil-grid {
+        grid-template-columns: 1fr
+      }
+
+      .stats-inner {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span>📍 Larpur, Ambedkar Nagar, UP</span>
+    <span>📞 +91 7705049672</span>
+    <span>✉️ spscp2022@gmail.com</span>
+    <span>🎓 URISE Code: 2316</span>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-icon">⚕</div>
+      <div class="logo-text">
+        <div class="t1">SPSCP</div>
+        <div class="t2">College of Pharmacy</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#course" class="nav-link">D.Pharma</a>
+      <a href="#faculty" class="nav-link">Faculty</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <a href="tel:+917705049672" class="nav-apply">Apply Now</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge-row">
+          <span class="badge green">✅ PCI Approved</span>
+          <span class="badge">🎓 RMLAU Affiliated</span>
+          <span class="badge">💻 URISE Registered</span>
+        </div>
+        <h1>Sardar Patel Smarak <span>College of Pharmacy</span></h1>
+        <p class="hero-sub">Quality pharmacy education in the heart of Ambedkar Nagar, UP. Join our PCI approved
+          D.Pharma programme and build a rewarding career in healthcare.</p>
+        <div class="hero-ctas">
+          <a href="tel:+917705049672" class="btn-blue">Apply for D.Pharma →</a>
+          <a href="#about" class="btn-border">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-right-card">
+        <div class="card-header">
+          <div class="ch-icon">💊</div>
+          <h3>D.Pharma Programme</h3>
+          <p>Diploma in Pharmacy — PCI Approved</p>
+        </div>
+        <div class="info-list">
+          <div class="il-item"><span class="il-label">Duration</span><span class="il-val">2 Years</span></div>
+          <div class="il-item"><span class="il-label">Course Code</span><span class="il-val">214</span></div>
+          <div class="il-item"><span class="il-label">Approved By</span><span class="il-val">PCI, New Delhi</span></div>
+          <div class="il-item"><span class="il-label">Affiliated To</span><span class="il-val">RMLAU, Faizabad</span>
+          </div>
+          <div class="il-item"><span class="il-label">Eligibility</span><span class="il-val">10+2 PCB/PCM</span></div>
+        </div>
+        <a href="tel:+917705049672" class="btn-blue" style="display:block;text-align:center;margin-top:1.5rem">📞 Call
+          to Enquire</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stats-inner">
+      <div class="s-item reveal">
+        <div class="s-num" data-t="98">0</div>
+        <div class="s-label">Students Enrolled</div>
+      </div>
+      <div class="s-item reveal">
+        <div class="s-num" data-t="7">0</div>
+        <div class="s-label">Faculty Members</div>
+      </div>
+      <div class="s-item reveal">
+        <div class="s-num" data-t="2">0</div>
+        <div class="s-label">Year Programme</div>
+      </div>
+      <div class="s-item reveal">
+        <div class="s-num" data-t="2022">0</div>
+        <div class="s-label">Year Established</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="sec-badge reveal">About Us</div>
+      <h2 class="reveal">Pharmacy Education for <em>Ambedkar Nagar</em></h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Sardar Patel Smarak College of Pharmacy is dedicated to providing quality pharmaceutical education to
+            students of rural Uttar Pradesh. Located in Village Larpur, our college is named after the Iron Man of India
+            — Sardar Vallabhbhai Patel.</p>
+          <p>Our institution is approved by the Pharmacy Council of India (PCI), affiliated to Dr. Ram Manohar Lohia
+            Awadh University (RMLAU), Faizabad, and officially registered on the UP government's URISE technical
+            education portal.</p>
+          <p>We offer a 2-year Diploma in Pharmacy (D.Pharma) that prepares students for careers in hospitals, retail
+            pharmacies, pharmaceutical companies, and government departments.</p>
+          <a href="tel:+917705049672" class="btn-blue" style="margin-top:1rem;display:inline-block">Enquire Now</a>
+        </div>
+        <div class="afeat-grid reveal">
+          <div class="afeat">
+            <div class="afeat-icon">🏛️</div>
+            <h4>PCI Approved</h4>
+            <p>Pharmacy Council of India recognized institution</p>
+          </div>
+          <div class="afeat">
+            <div class="afeat-icon">📚</div>
+            <h4>Good Library</h4>
+            <p>Books, journals & digital resources</p>
+          </div>
+          <div class="afeat">
+            <div class="afeat-icon">🔬</div>
+            <h4>Practical Labs</h4>
+            <p>Equipped pharmaceutical laboratories</p>
+          </div>
+          <div class="afeat">
+            <div class="afeat-icon">🌿</div>
+            <h4>Peaceful Campus</h4>
+            <p>Green, calm learning environment</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSE -->
+  <section class="section" id="course" style="background:var(--sky);padding:5rem 2rem">
+    <div class="container">
+      <div class="sec-badge reveal">Our Programme</div>
+      <h2 class="reveal">Diploma in <em>Pharmacy</em></h2>
+      <p class="sec-sub reveal">A nationally recognized 2-year programme preparing students for a rewarding career in
+        pharmaceutical sciences.</p>
+      <div class="course-card reveal">
+        <div class="cc-header">
+          <div>
+            <h3>D.Pharma — Diploma in Pharmacy</h3>
+            <p>Comprehensive 2-year full-time programme covering pharmaceutics, pharmacology, biochemistry, drug store
+              management, and hospital pharmacy practice.</p>
+          </div>
+          <div class="cc-duration"><span>2</span><small>Year Programme</small></div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-left">
+            <h4
+              style="font-size:.85rem;font-weight:700;color:var(--ink);margin-bottom:1rem;text-transform:uppercase;letter-spacing:1px">
+              Course Details</h4>
+            <div class="info-row"><span class="ir-label">Course Code</span><span class="ir-val">214</span></div>
+            <div class="info-row"><span class="ir-label">Duration</span><span class="ir-val">2 Years Full Time</span>
+            </div>
+            <div class="info-row"><span class="ir-label">Approved By</span><span class="ir-val">PCI, New Delhi</span>
+            </div>
+            <div class="info-row"><span class="ir-label">Affiliated To</span><span class="ir-val">RMLAU, Faizabad</span>
+            </div>
+            <div class="info-row"><span class="ir-label">Eligibility</span><span class="ir-val">10+2 (PCB / PCM)</span>
+            </div>
+            <div class="info-row"><span class="ir-label">Mode</span><span class="ir-val">Full Time</span></div>
+          </div>
+          <div class="cc-right">
+            <h4
+              style="font-size:.85rem;font-weight:700;color:var(--ink);margin-bottom:1rem;text-transform:uppercase;letter-spacing:1px">
+              Subjects Covered</h4>
+            <div class="tags-row">
+              <span class="tag-pill">Pharmaceutics</span><span class="tag-pill">Pharmacology</span>
+              <span class="tag-pill">Biochemistry</span><span class="tag-pill">Pharmacognosy</span>
+              <span class="tag-pill">Drug Store Mgmt</span><span class="tag-pill">Hospital Pharmacy</span>
+              <span class="tag-pill">Pharmaceutical Chemistry</span>
+            </div>
+            <a href="tel:+917705049672" class="btn-blue" style="margin-top:2rem;display:inline-block">Apply for
+              Admission</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACULTY -->
+  <section class="section" id="faculty">
+    <div class="container">
+      <div class="sec-badge reveal">Our Team</div>
+      <h2 class="reveal">Meet Our <em>Faculty</em></h2>
+      <div class="fac-grid">
+        <div class="fc-card lead reveal">
+          <div class="fc-av">DK</div>
+          <div>
+            <h4>Deepak Kumar</h4>
+            <div class="fc-role">Principal</div>
+            <div class="fc-note">Leading SPSCP with vision and dedication. 📞 +91 7705049672</div>
+          </div>
+        </div>
+        <div class="fc-card reveal">
+          <div class="fc-av">AJ</div>
+          <h4>Ajmal</h4>
+          <div class="fc-role">Head of Department</div>
+        </div>
+        <div class="fc-card reveal">
+          <div class="fc-av">AF</div>
+          <h4>Amina Firadausia</h4>
+          <div class="fc-role">Assistant Professor</div>
+        </div>
+        <div class="fc-card reveal">
+          <div class="fc-av">AY</div>
+          <h4>Ankita Yadav</h4>
+          <div class="fc-role">Lecturer</div>
+        </div>
+        <div class="fc-card reveal">
+          <div class="fc-av">RM</div>
+          <h4>Rahul Kumar Maurya</h4>
+          <div class="fc-role">Lecturer</div>
+        </div>
+        <div class="fc-card reveal">
+          <div class="fc-av">RV</div>
+          <h4>Rajveer Maurya</h4>
+          <div class="fc-role">Senior Lecturer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" style="background:var(--sky)">
+    <div class="container">
+      <div class="sec-badge reveal">Why Choose Us</div>
+      <h2 class="reveal">Reasons to <em>Join SPSCP</em></h2>
+      <div class="why-grid">
+        <div class="wc reveal">
+          <div class="w-num">01</div>
+          <h4>Government Registered</h4>
+          <p>Listed on UP URISE portal under BTEUP, Institute Code 2316.</p>
+        </div>
+        <div class="wc reveal">
+          <div class="w-num">02</div>
+          <h4>PCI Approved</h4>
+          <p>Nationally approved by Pharmacy Council of India, New Delhi.</p>
+        </div>
+        <div class="wc reveal">
+          <div class="w-num">03</div>
+          <h4>Expert Faculty</h4>
+          <p>Qualified and dedicated teaching staff committed to student success.</p>
+        </div>
+        <div class="wc reveal">
+          <div class="w-num">04</div>
+          <h4>UP Scholarship</h4>
+          <p>Eligible students can avail UP government scholarships via URISE.</p>
+        </div>
+        <div class="wc reveal">
+          <div class="w-num">05</div>
+          <h4>Accessible Location</h4>
+          <p>Easily reachable from Akbarpur and major towns of Ambedkar Nagar.</p>
+        </div>
+        <div class="wc reveal">
+          <div class="w-num">06</div>
+          <h4>Career Ready</h4>
+          <p>Opens doors in hospitals, retail pharmacy, pharma companies & govt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFFILIATIONS -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-badge reveal">Affiliations</div>
+      <h2 class="reveal">Approved & <em>Affiliated By</em></h2>
+      <div class="affil-grid">
+        <div class="aff-card reveal">
+          <div class="aff-icon">🏛️</div><strong>PCI</strong><span>Pharmacy Council of India, New Delhi</span>
+        </div>
+        <div class="aff-card reveal">
+          <div class="aff-icon">🎓</div><strong>RMLAU</strong><span>Dr. RML Awadh University, Faizabad</span>
+        </div>
+        <div class="aff-card reveal">
+          <div class="aff-icon">💻</div><strong>URISE</strong><span>UP Govt Technical Education Portal</span>
+        </div>
+        <div class="aff-card reveal">
+          <div class="aff-icon">🔧</div><strong>BTEUP</strong><span>Board of Technical Education, UP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <h2 class="reveal">D.Pharma Admissions Open 2024–25</h2>
+    <p class="reveal">Limited seats available. Contact us today and take the first step towards your pharmacy career.
+    </p>
+    <div class="cta-btns reveal">
+      <a href="tel:+917705049672" class="btn-white">📞 Call: +91 7705049672</a>
+      <a href="mailto:spscp2022@gmail.com" class="btn-outline-white">✉️ Email Us</a>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="sec-badge reveal">Contact Us</div>
+      <h2 class="reveal">Get in <em>Touch</em></h2>
+      <div class="contact-grid">
+        <div class="ccard reveal">
+          <div class="cc-icon">📍</div>
+          <div>
+            <div class="cc-label">Address</div>
+            <div class="cc-val">Village Larpur, Post Sikandarpur, Tehsil Albarpur, Ambedkar Nagar, UP - 224183</div>
+          </div>
+        </div>
+        <div class="ccard reveal">
+          <div class="cc-icon">📞</div>
+          <div>
+            <div class="cc-label">Phone</div>
+            <div class="cc-val">+91 7705049672<br><span style="font-size:.8rem;color:var(--body)">Mon–Sat: 9AM –
+                5PM</span></div>
+          </div>
+        </div>
+        <div class="ccard reveal">
+          <div class="cc-icon">✉️</div>
+          <div>
+            <div class="cc-label">Email</div>
+            <div class="cc-val">spscp2022@gmail.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2024 Sardar Patel Smarak College of Pharmacy, Larpur, Ambedkar Nagar, Uttar Pradesh. All Rights Reserved.
+  </footer>
+
+  <script>
+    const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); ro.unobserve(e.target) } }), { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+    const co = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, t = +el.dataset.t;
+      let s = 0, step = Math.ceil(t / (t > 100 ? 120 : 60));
+      const iv = setInterval(() => { s += step; if (s >= t) { el.textContent = t.toLocaleString(); clearInterval(iv) } else el.textContent = s }, 16);
+      co.unobserve(el);
+    }), { threshold: .5 });
+    document.querySelectorAll('[data-t]').forEach(el => co.observe(el));
+  </script>
+</body>
+
+</html>
